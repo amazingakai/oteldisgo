@@ -29,6 +29,7 @@ type config struct {
 	SpanNameFormatter SpanNameFormatter
 	Attributes        []attribute.KeyValue
 	SpanStartOptions  []oteltrace.SpanStartOption
+	IncludeUserIDs    bool
 }
 
 type ConfigOpt func(config *config)
@@ -65,9 +66,9 @@ func WithFilter(filter FilterFunc) ConfigOpt {
 
 // WithSpanNameFormatter overrides the default span name formatter.
 // It is called before routing (when e.Pattern is empty) and again after routing
-// if e.Pattern is set. The result is also used for the interaction.name metric
-// attribute, so avoid dynamic values like user or custom IDs to keep span and
-// metric cardinality low.
+// if e.Pattern is set. The result is also used for the [DiscordInteractionNameKey]
+// metric attribute, so avoid dynamic values like user or custom IDs to keep span
+// and metric cardinality low.
 func WithSpanNameFormatter(formatter SpanNameFormatter) ConfigOpt {
 	return func(cfg *config) {
 		if formatter == nil {
@@ -90,5 +91,13 @@ func WithAttributes(attrs ...attribute.KeyValue) ConfigOpt {
 func WithSpanStartOptions(opts ...oteltrace.SpanStartOption) ConfigOpt {
 	return func(cfg *config) {
 		cfg.SpanStartOptions = append(cfg.SpanStartOptions, opts...)
+	}
+}
+
+// WithUserIDs controls whether [DiscordInteractionUserIDKey] and [DiscordInteractionCommandUserIDKey]
+// are attached to interaction spans. Disabled by default.
+func WithUserIDs(include bool) ConfigOpt {
+	return func(cfg *config) {
+		cfg.IncludeUserIDs = include
 	}
 }
