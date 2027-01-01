@@ -3,7 +3,7 @@ module github.com/disgoorg/oteldisgo/_example
 go 1.26.0
 
 require (
-	github.com/disgoorg/disgo v0.21.0
+	github.com/disgoorg/disgo v0.21.1-0.20261228215813-16ce700e90a7
 	github.com/disgoorg/oteldisgo v0.0.0-20260103134938-b5cf89ac775f
 	github.com/disgoorg/snowflake/v2 v2.0.3
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
